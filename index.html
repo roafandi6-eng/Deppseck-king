@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dashboard Member - Flash Sale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #dce5f2 0%, #f2f5fa 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(0px);
+            border-radius: 40px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 20px 18px 30px;
+            transition: all 0.2s ease;
+        }
+
+        /* Header sapaan */
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .welcome-section h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #c0392b, #e67e22);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .welcome-section p {
+            background: #fef5e7;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #b45f1b;
+            margin-top: 8px;
+            box-shadow: inset 0 1px 2px #fff8, 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Kartu statistik */
+        .stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card-stat {
+            background: white;
+            flex: 1;
+            padding: 16px 10px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .card-stat .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6c7a89;
+            font-weight: 500;
+        }
+        .card-stat .value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2c3e66;
+            line-height: 1.2;
+        }
+        .card-stat .sub {
+            font-size: 0.7rem;
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        /* Flash Sale Timer */
+        .flashsale {
+            background: linear-gradient(105deg, #1e2a3e 0%, #0f1724 100%);
+            border-radius: 36px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 12px 18px -8px rgba(0,0,0,0.2);
+        }
+        .flashsale h3 {
+            font-size: 1rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        .timer {
+            font-size: 2.7rem;
+            font-weight: 800;
+            font-family: monospace;
+            background: #00000055;
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 60px;
+            margin: 12px 0 6px;
+            letter-spacing: 5px;
+            backdrop-filter: blur(4px);
+        }
+        .diskon-text {
+            font-size: 0.8rem;
+            background: #f1c40f;
+            color: #1f2a3e;
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 60px;
+            font-weight: bold;
+        }
+
+        /* pembelian terbaru */
+        .recent-title {
+            font-weight: 700;
+            margin: 18px 0 12px 6px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .recent-list {
+            background: white;
+            border-radius: 28px;
+            padding: 6px 12px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 8px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .order-item:last-child {
+            border: none;
+        }
+        .buyer-name {
+            font-weight: 600;
+            color: #1f2a44;
+        }
+        .order-detail {
+            font-size: 0.8rem;
+            color: #2c3e66;
+            background: #f0f4fa;
+            padding: 4px 12px;
+            border-radius: 60px;
+        }
+        .badge-member {
+            font-size: 0.7rem;
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 8px;
+        }
+
+        /* lucky wheel */
+        .wheel-section {
+            background: linear-gradient(135deg, #f9f3e3, #fff4e6);
+            border-radius: 32px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 24px;
+            border: 1px solid #ffdd99;
+        }
+        .wheel-section h2 {
+            font-size: 1.4rem;
+            color: #b64926;
+        }
+        .spin-btn {
+            background: #e67e22;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            margin-top: 12px;
+            width: 80%;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #b45f1b;
+        }
+        .spin-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b45f1b;
+        }
+
+        /* daftar harga member */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .price-card {
+            background: white;
+            border-radius: 24px;
+            padding: 12px 5px;
+            text-align: center;
+            transition: 0.1s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid #eef2f9;
+        }
+        .price-nominal {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #1e466e;
+        }
+        .member-point {
+            font-size: 0.7rem;
+            background: #f1c40f20;
+            padding: 3px 6px;
+            border-radius: 20px;
+            color: #9b6a1c;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.65rem;
+            color: #6c7a89;
+        }
+        hr {
+            margin: 12px 0;
+            border-color: #e9edf2;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HALO KAK -->
+    <div class="welcome-section">
+        <h1>✨ HALO KAK SELAMAT DATANG! ✨</h1>
+        <p>🎁 BONUS MEMBER SETIAP ORDER 🎁</p>
+    </div>
+
+    <!-- Total & Pendapatan -->
+    <div class="stats">
+        <div class="card-stat">
+            <div class="label">📦 TOTAL ORDER</div>
+            <div class="value">130</div>
+            <div class="sub">+12 hari ini</div>
+        </div>
+        <div class="card-stat">
+            <div class="label">💰 PENDAPATAN</div>
+            <div class="value">Rp 2.5M</div>
+            <div class="sub">↑ 8%</div>
+        </div>
+        <div class="card-stat">
+            <div class="label">🟢 ONLINE</div>
+            <div class="value">156</div>
+            <div class="sub">member aktif</div>
+        </div>
+    </div>
+
+    <!-- FLASH SALE -->
+    <div class="flashsale">
+        <h3>⚡ FLASH SALE BERAKHIR DALAM ⚡</h3>
+        <div class="timer" id="countdownTimer">14 : 58</div>
+        <div class="diskon-text">🔥 Diskon s/d 50% + Bonus Member 🔥</div>
+    </div>
+
+    <!-- PEMBELIAN TERBARU -->
+    <div class="recent-title">
+        🛒 PEMBELIAN TERBARU
+    </div>
+    <div class="recent-list">
+        <div class="order-item">
+            <span class="buyer-name">🌟 Wulan Sari</span>
+            <span class="order-detail">order 100K <span class="badge-member">FULL MEMBER</span></span>
+        </div>
+        <div class="order-item">
+            <span class="buyer-name">⚡ Teguh Permana</span>
+            <span class="order-detail">order 5K <span class="badge-member">50 Member</span></span>
+        </div>
+    </div>
+
+    <!-- SPIN LUCKY WHEEL -->
+    <div class="wheel-section">
+        <h2>🎡 SPIN LUCKY WHEEL 🎡</h2>
+        <button class="spin-btn" id="spinWheelBtn">✨ SPIN SEKARANG ✨</button>
+        <div style="font-size: 0.7rem; margin-top: 10px;">setiap spin dapat poin member + diskon</div>
+    </div>
+
+    <!-- PAKET MEMBER / HARGA -->
+    <div class="recent-title">
+        🧾 PAKET KEANGGOTAAN
+    </div>
+    <div class="price-grid">
+        <div class="price-card"><div class="price-nominal">5K</div><div class="member-point">🎖️ 50 Member</div></div>
+        <div class="price-card"><div class="price-nominal">6K</div><div class="member-point">🎖️ 60 Member</div></div>
+        <div class="price-card"><div class="price-nominal">7K</div><div class="member-point">🎖️ 70 Member</div></div>
+        <div class="price-card"><div class="price-nominal">8K</div><div class="member-point">🎖️ 80 Member</div></div>
+        <div class="price-card"><div class="price-nominal">9K</div><div class="member-point">🎖️ 90 Member</div></div>
+        <div class="price-card"><div class="price-nominal">10K</div><div class="member-point">🎖️ 100 Member</div></div>
+    </div>
+    <footer>
+        ⚡ Setiap order dapat point member + bonus flash sale ⚡
+    </footer>
+</div>
+
+<script>
+    // Timer countdown sederhana (14 menit 58 detik -> bisa diatur)
+    let totalSeconds = (14 * 60) + 58;  // 14:58
+    const timerElement = document.getElementById('countdownTimer');
+
+    function updateTimerDisplay() {
+        let minutes = Math.floor(totalSeconds / 60);
+        let seconds = totalSeconds % 60;
+        timerElement.innerText = `${minutes.toString().padStart(2,'0')} : ${seconds.toString().padStart(2,'0')}`;
+        if(totalSeconds <= 0) {
+            timerElement.innerText = "00 : 00";
+            clearInterval(timerInterval);
+            timerElement.style.background = "#e67e22";
+        } else {
+            totalSeconds--;
+        }
+    }
+    let timerInterval = setInterval(updateTimerDisplay, 1000);
+    
+    // efek spin wheel sederhana (alert interaktif)
+    const spinBtn = document.getElementById('spinWheelBtn');
+    spinBtn.addEventListener('click', function() {
+        const hadiahList = ["🎉 5K Bonus Point", "🎊 Diskon 15%", "✨ +20 Member Poin", "🎁 Voucher 10K", "🔥 Lucky 50 Member", "⭐ Free Ongkir"];
+        const randomHadiah = hadiahList[Math.floor(Math.random() * hadiahList.length)];
+        alert(`✨ SELAMAT! ✨\nKamu mendapatkan: ${randomHadiah}\n\nTerima kasih sudah spin!`);
+        // simulasi sedikit animasi tombol
+        spinBtn.style.transform = "scale(0.97)";
+        setTimeout(() => { spinBtn.style.transform = ""; }, 150);
+    });
+</script>
+</body>
+</html>
